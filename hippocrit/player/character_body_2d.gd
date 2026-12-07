@@ -15,7 +15,6 @@ func _process(delta):
 			wish_speed = wish_speed*.5
 		if velocity != wish_speed:
 			velocity = lerp(velocity,wish_speed,AcelDcel)
-	
 	if speedometer:
 		speedometer.text = str(velocity)
 

@@ -19,7 +19,6 @@ func _process(delta: float) -> void:
 		scale.y = -1
 	else:
 		scale.y = 1
-	print(str(rotation_degrees))
 	if Input.is_action_pressed("player_action_left"):
 		var bullet_instantce = bullet.instantiate()
 		var inaccuracey = rngeeg.randf_range(bloom*-1,bloom)
