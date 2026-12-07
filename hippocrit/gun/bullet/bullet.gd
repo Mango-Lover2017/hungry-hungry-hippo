@@ -1,12 +1,10 @@
 extends Node2D
 
-@export var distance: float = 750
-@export var trav_rate: float = 1
-var nextbulletstep: Vector2
-var mouse_posbro_FUCK_YOU: Vector2
-var shot_destination: Vector2
+@export var init_vel: float = 750
+@export var decel: float = 1
 
 
+<<<<<<< HEAD
 
 func range_checkf(subject:float, refrence:float, rangebutgay:float) -> bool:
 	if refrence+(rangebutgay*-1) <= subject and subject <= refrence+rangebutgay:
@@ -53,3 +51,15 @@ func _process(delta: float) -> void:
 	
 func _physics_process(_delta: float) -> void:
 	pass
+=======
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("player_action_middel"):
+		print(str("global %s" % get_global_mouse_position()))
+		print(str(get_local_mouse_position()))
+>>>>>>> parent of fafd10f (fuck player scripting oml)
