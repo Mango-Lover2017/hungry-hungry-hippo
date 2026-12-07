@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bwu03p66ubqox"]
+
+[ext_resource type="Script" uid="uid://bq18k3yycbec2" path="res://player/CameraZoom.gd" id="1_ddxfy"]
+[ext_resource type="Script" uid="uid://bk2wj4u3rqe6a" path="res://player/character_body_2d.gd" id="1_iy2uv"]
+[ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="2_8s4ge"]
+[ext_resource type="Texture2D" uid="uid://p7x7nlygdac6" path="res://textur/Circle_-_black_simple.svg" id="3_8s4ge"]
+[ext_resource type="PackedScene" uid="uid://bagpu0m03tljb" path="res://gun/hippogun/gun.tscn" id="4_ukdkk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_755t2"]
+font_color = Color(1, 0, 1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_755t2"]
+
+[node name="Node2D" type="Node2D" unique_id=1899117684]
+y_sort_enabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=793212669 node_paths=PackedStringArray("locked")]
+position = Vector2(-3, 0)
+script = ExtResource("1_ddxfy")
+locked = NodePath("../hippo")
+speed = 11.0
+zoom_sensitivity = 0.05
+
+[node name="Control" type="Control" parent="Camera2D" unique_id=1129487342]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Camera2D/Control" unique_id=1103571721]
+z_index = 16
+y_sort_enabled = true
+layout_mode = 0
+offset_left = -537.0
+offset_top = -277.0
+offset_right = -497.0
+offset_bottom = -254.0
+scale = Vector2(8.806666, 5.7369595)
+label_settings = SubResource("LabelSettings_755t2")
+
+[node name="hippo" type="CharacterBody2D" parent="." unique_id=1392212934 node_paths=PackedStringArray("speedometer")]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(0, -8.999999)
+scale = Vector2(0.40857175, 0.41634807)
+script = ExtResource("1_iy2uv")
+accel = 2.0
+decel = 4.0
+speedometer = NodePath("../Camera2D/Control/Label")
+
+[node name="Sprite2D" type="Sprite2D" parent="hippo" unique_id=1247186535]
+texture = ExtResource("2_8s4ge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hippo" unique_id=104521761]
+scale = Vector2(7, 7)
+shape = SubResource("CircleShape2D_0e48y")
+
+[node name="Node2D" parent="hippo" unique_id=1729380162 instance=ExtResource("4_ukdkk")]
+position = Vector2(2.4475555, -60.045914)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1166801625]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=553260630]
+scale = Vector2(50, 50)
+shape = SubResource("CircleShape2D_755t2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=2028315322]
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("3_8s4ge")

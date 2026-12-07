@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bagpu0m03tljb"]
+
+[ext_resource type="Script" uid="uid://pmg4no1amv3n" path="res://gun/hippogun/guh.gd" id="1_v8qja"]
+[ext_resource type="Texture2D" uid="uid://dh36kpwkdcl64" path="res://textur/image (1).png" id="2_t4vbm"]
+
+[node name="gun" type="Node2D" unique_id=1729380162]
+scale = Vector2(0.9904601, 1)
+script = ExtResource("1_v8qja")
+bloom = 15.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=479226980]
+position = Vector2(3, -0.9999999)
+scale = Vector2(-0.11908901, 0.1989699)
+texture = ExtResource("2_t4vbm")
