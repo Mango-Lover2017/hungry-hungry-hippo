@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="2_8s4ge"]
 [ext_resource type="Texture2D" uid="uid://p7x7nlygdac6" path="res://textur/Circle_-_black_simple.svg" id="3_8s4ge"]
 [ext_resource type="PackedScene" uid="uid://bagpu0m03tljb" path="res://gun/hippogun/gun.tscn" id="4_ukdkk"]
+[ext_resource type="Script" uid="uid://u5nhwc82kxwg" path="res://pivot.gd" id="5_wxbae"]
+[ext_resource type="PackedScene" uid="uid://dgtay3ioo0tfx" path="res://gun/bullet/bullet.tscn" id="6_mnp6f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_755t2"]
 font_color = Color(1, 0, 1, 1)
@@ -17,7 +19,6 @@ font_color = Color(1, 0, 1, 1)
 y_sort_enabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=793212669 node_paths=PackedStringArray("locked")]
-position = Vector2(-3, 0)
 script = ExtResource("1_ddxfy")
 locked = NodePath("../hippo")
 speed = 11.0
@@ -43,7 +44,7 @@ label_settings = SubResource("LabelSettings_755t2")
 [node name="hippo" type="CharacterBody2D" parent="." unique_id=1392212934 node_paths=PackedStringArray("speedometer")]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(0, -8.999999)
+position = Vector2(0, -1.9073486e-06)
 scale = Vector2(0.40857175, 0.41634807)
 script = ExtResource("1_iy2uv")
 accel = 2.0
@@ -57,8 +58,22 @@ texture = ExtResource("2_8s4ge")
 scale = Vector2(7, 7)
 shape = SubResource("CircleShape2D_0e48y")
 
-[node name="Node2D" parent="hippo" unique_id=1729380162 instance=ExtResource("4_ukdkk")]
-position = Vector2(2.4475555, -60.045914)
+[node name="pivot" type="Marker2D" parent="hippo" unique_id=1225268292]
+position = Vector2(0, 4.5811394e-06)
+scale = Vector2(0.99046004, 0.99999994)
+script = ExtResource("5_wxbae")
+
+[node name="Sprite2D" type="Sprite2D" parent="hippo/pivot" unique_id=172351008]
+scale = Vector2(0.08979587, 6.008962)
+texture = ExtResource("2_8s4ge")
+
+[node name="gubn" parent="hippo/pivot" unique_id=1729380162 instance=ExtResource("4_ukdkk")]
+z_index = 20
+y_sort_enabled = true
+position = Vector2(59.307, 0)
+scale = Vector2(1, 1)
+
+[node name="bullet" parent="hippo/pivot/gubn" unique_id=1896728429 instance=ExtResource("6_mnp6f")]
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1166801625]
 
