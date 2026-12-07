@@ -26,4 +26,8 @@ func _process(delta: float) -> void:
 		bullet_instantce.global_position = global_position
 		bullet_instantce.rotation_degrees = float(rotation_degrees+inaccuracey)
 		await get_tree().create_timer(cooldown*delta).timeout
-	
+		
+		
+		
+		
+		

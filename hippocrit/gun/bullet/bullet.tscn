@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="2_h5ooi"]
 
 [node name="bulllleeetts" type="Node2D" unique_id=373449196]
-scale = Vector2(0.99833995, 1)
+scale = Vector2(0.99833995, 1.0062575)
 script = ExtResource("1_w1m35")
+distance = 250.0
+trav_rate = 3.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1363282737]
 scale = Vector2(0.25390953, 0.114721626)
