@@ -6,6 +6,7 @@ const bullet = preload("res://gun/bullet/bullet.tscn")
 @onready var marker_2d: Marker2D = $Marker2D
 
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -24,5 +25,4 @@ func _process(_delta: float) -> void:
 func shoot():
 	var buhlet = bullet.instantiate()
 	buhlet.global_position = marker_2d.global_position
-	buhlet.rotation_degrees = buhlet.shot_dir.angle()
 	BlobalData.what_is_a_sence.add_child(buhlet)

@@ -8,6 +8,8 @@
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1896728429]
 script = ExtResource("1_w1m35")
 init_vel = 500.0
+decel = 5
+bloom = 20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1049742755]
 scale = Vector2(5.9143453, 1.4169613)

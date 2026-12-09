@@ -74,6 +74,8 @@ scale = Vector2(1, 1)
 cooldown = 50.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1166801625]
+z_index = -15
+y_sort_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=553260630]
 scale = Vector2(50, 50)
