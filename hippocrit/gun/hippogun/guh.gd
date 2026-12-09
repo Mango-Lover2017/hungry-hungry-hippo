@@ -3,7 +3,7 @@ extends Node2D
 const bullet = preload("res://gun/bullet/bullet.tscn")
 @export var cooldown: float=50
 @export var bloom: float=1
-var rngeeg = RandomNumberGenerator.new()
+@onready var marker_2d: Marker2D = $Marker2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -12,18 +12,17 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	look_at(get_global_mouse_position())
+func _process(_delta: float) -> void:
 	rotation_degrees = wrap(rotation_degrees,0,360)
 	if rotation_degrees >= 90 and rotation_degrees <= 270:
 		scale.y = -1
-	else:
+	else: 
 		scale.y = 1
 	if Input.is_action_pressed("player_action_left"):
-		var bullet_instantce = bullet.instantiate()
-		var inaccuracey = rngeeg.randf_range(bloom*-1,bloom)
-		get_tree().root.add_child(bullet_instantce)
-		bullet_instantce.global_position = global_position
-		bullet_instantce.rotation_degrees = float(rotation_degrees+inaccuracey)
-		await get_tree().create_timer(cooldown*delta).timeout
-	
+		shoot()
+
+func shoot():
+	var buhlet = bullet.instantiate()
+	buhlet.global_position = marker_2d.global_position
+	buhlet.rotation_degrees = buhlet.shot_dir.angle()
+	BlobalData.what_is_a_sence.add_child(buhlet)

@@ -19,7 +19,6 @@ func _process(delta):
 		speedometer.text = str(velocity)
 
 
-
 func _physics_process(delta ):
 	_process(delta)
 	move_and_slide()

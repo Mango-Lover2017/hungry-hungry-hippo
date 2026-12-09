@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dctowd16bgrml"]
+
+[ext_resource type="Script" uid="uid://bk2wj4u3rqe6a" path="res://player/character_body_2d.gd" id="1_r3j7n"]
+[ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="2_fxet7"]
+[ext_resource type="Script" uid="uid://u5nhwc82kxwg" path="res://gun/pivot.gd" id="3_d3rhw"]
+[ext_resource type="PackedScene" uid="uid://bagpu0m03tljb" path="res://gun/hippogun/gun.tscn" id="4_yy3jd"]
+[ext_resource type="PackedScene" uid="uid://dgtay3ioo0tfx" path="res://gun/bullet/bullet.tscn" id="5_yuaa7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
+
+[node name="hippo" type="CharacterBody2D" unique_id=898290697 node_paths=PackedStringArray("speedometer")]
+z_index = 1
+y_sort_enabled = true
+scale = Vector2(0.40857175, 0.41634807)
+script = ExtResource("1_r3j7n")
+accel = 2.0
+decel = 4.0
+speedometer = NodePath("")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1711838858]
+texture = ExtResource("2_fxet7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1916543437]
+scale = Vector2(7, 7)
+shape = SubResource("CircleShape2D_0e48y")
+
+[node name="pivot" type="Marker2D" parent="." unique_id=1860490131]
+position = Vector2(0, 4.5811394e-06)
+scale = Vector2(0.99046004, 0.99999994)
+script = ExtResource("3_d3rhw")
+
+[node name="Sprite2D" type="Sprite2D" parent="pivot" unique_id=548387310]
+scale = Vector2(0.08979587, 6.008962)
+texture = ExtResource("2_fxet7")
+
+[node name="gubn" parent="pivot" unique_id=1729380162 instance=ExtResource("4_yy3jd")]
+z_index = 20
+y_sort_enabled = true
+position = Vector2(59.307, 0)
+scale = Vector2(1, 1)
+cooldown = 50.0
+
+[node name="bullet" parent="pivot/gubn" unique_id=1896728429 instance=ExtResource("5_yuaa7")]

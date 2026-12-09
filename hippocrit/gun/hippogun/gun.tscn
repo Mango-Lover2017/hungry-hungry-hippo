@@ -6,9 +6,13 @@
 [node name="gun" type="Node2D" unique_id=1729380162]
 scale = Vector2(0.9904601, 1)
 script = ExtResource("1_v8qja")
+cooldown = null
 bloom = 15.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=479226980]
-position = Vector2(3, -0.9999999)
+position = Vector2(2.3841858e-07, 16)
 scale = Vector2(-0.11908901, 0.1989699)
 texture = ExtResource("2_t4vbm")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=508067653]
+position = Vector2(39.375637, 0)
