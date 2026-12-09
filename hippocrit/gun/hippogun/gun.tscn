@@ -6,6 +6,7 @@
 [node name="gun" type="Node2D" unique_id=1729380162]
 scale = Vector2(0.9904601, 1)
 script = ExtResource("1_v8qja")
+cooldown = null
 bloom = 15.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=479226980]

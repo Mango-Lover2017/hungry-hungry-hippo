@@ -5,8 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="2_8s4ge"]
 [ext_resource type="Texture2D" uid="uid://p7x7nlygdac6" path="res://textur/Circle_-_black_simple.svg" id="3_8s4ge"]
 [ext_resource type="PackedScene" uid="uid://bagpu0m03tljb" path="res://gun/hippogun/gun.tscn" id="4_ukdkk"]
-[ext_resource type="Script" uid="uid://u5nhwc82kxwg" path="res://pivot.gd" id="5_wxbae"]
-[ext_resource type="PackedScene" uid="uid://dgtay3ioo0tfx" path="res://gun/bullet/bullet.tscn" id="6_mnp6f"]
+[ext_resource type="Script" uid="uid://u5nhwc82kxwg" path="res://gun/pivot.gd" id="5_wxbae"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_755t2"]
 font_color = Color(1, 0, 1, 1)
@@ -15,7 +14,7 @@ font_color = Color(1, 0, 1, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_755t2"]
 
-[node name="Node2D" type="Node2D" unique_id=1899117684]
+[node name="what is a sence" type="Node2D" unique_id=1899117684]
 y_sort_enabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=793212669 node_paths=PackedStringArray("locked")]
@@ -72,8 +71,7 @@ z_index = 20
 y_sort_enabled = true
 position = Vector2(59.307, 0)
 scale = Vector2(1, 1)
-
-[node name="bullet" parent="hippo/pivot/gubn" unique_id=1896728429 instance=ExtResource("6_mnp6f")]
+cooldown = 50.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1166801625]
 

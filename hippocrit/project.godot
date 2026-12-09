@@ -15,6 +15,11 @@ run/main_scene="uid://bwu03p66ubqox"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://textur/icon.svg"
 
+[autoload]
+
+BlobalData="*uid://bj5hko8bevre1"
+Blobalfuncs="*uid://bd56ujoistmsf"
+
 [display]
 
 window/size/viewport_width=1980
