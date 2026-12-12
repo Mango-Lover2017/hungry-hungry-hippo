@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bq18k3yycbec2" path="res://player/CameraZoom.gd" id="1_ddxfy"]
 [ext_resource type="Texture2D" uid="uid://p7x7nlygdac6" path="res://textur/Circle_-_black_simple.svg" id="3_8s4ge"]
-[ext_resource type="PackedScene" uid="uid://c0br5kuv368rk" path="res://enemies/tri.tscn" id="4_ddxfy"]
 [ext_resource type="PackedScene" uid="uid://dctowd16bgrml" path="res://player/hippo.tscn" id="4_ukdkk"]
 [ext_resource type="Script" uid="uid://d20of4b5hbod0" path="res://monsta_spawna.gd" id="5_ukdkk"]
 
@@ -50,9 +49,6 @@ shape = SubResource("CircleShape2D_755t2")
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=2028315322]
 scale = Vector2(2.25, 2.25)
 texture = ExtResource("3_8s4ge")
-
-[node name="Node2D" parent="." unique_id=211266672 instance=ExtResource("4_ddxfy")]
-position = Vector2(-200, 53)
 
 [node name="monsta spawna" type="Node2D" parent="." unique_id=1767550296]
 script = ExtResource("5_ukdkk")

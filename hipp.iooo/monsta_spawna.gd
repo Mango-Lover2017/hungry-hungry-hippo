@@ -6,9 +6,12 @@ var list_creation_running: bool = false
 var mile_stone1:bool = false
 var mile_stone2:bool = false
 var spawn_pos: Vector2
-var spawn_dis: float
 @onready var spawns_allowed: Array
 @onready var spawns_queued: Array 
+var spawns_queue_index_counter: int = 0
+
+const tri = preload("uid://c0br5kuv368rk")
+
 var OpCost: Dictionary[String,int] = {
 	"tri":1,
 	"quad":2,
@@ -16,14 +19,22 @@ var OpCost: Dictionary[String,int] = {
 	"hexa":5,
 	"octa":6
 }
+
 var enemyindex: Dictionary[int,String] = {
-	0:"tri",
-	1:"quad",
-	2:"penta",
-	3:"hexa",
-	4:"octa",
+	int(0):"tri",
+	int(1):"quad",
+	int(2):"penta",
+	int(3):"hexa",
+	int(4):"octa",
 }
 
+var GRRRIMANGRYindex: Dictionary[String,Variant] = {
+	"tri":tri,
+	"quad":null,
+	"penta":null,
+	"hexa":null,
+	"octa":null,
+}
 
 func list_creation (triagon:bool,quadagon:bool,pentagon:bool,hexagon:bool,octagon:bool,budget:int):
 	var spawns_given: Array = [triagon,quadagon,pentagon,hexagon,octagon]
@@ -48,11 +59,11 @@ func list_creation (triagon:bool,quadagon:bool,pentagon:bool,hexagon:bool,octago
 
 
 func spawing_position(spawm_distance:float):
-	spawn_dis = spawm_distance
 	var spawn_normd_vect: Vector2 
 	var spawn_ang = randf_range(0,360)
 	spawn_normd_vect = Vector2.from_angle(deg_to_rad(spawn_ang))
-	spawn_pos = spawn_normd_vect*spawn_dis
+	spawn_pos = spawn_normd_vect*spawm_distance
+	print(spawn_pos)
 
 
 func spawb_enemy (type:Variant):
@@ -67,10 +78,19 @@ func _ready() -> void:
 
 func _enter_tree() -> void:
 	list_creation(1,0,0,0,0,10)
+	spawing_position(250)
+	spawb_enemy(GRRRIMANGRYindex[spawns_queued.get(spawns_queue_index_counter)])
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if BlobalData.player_start == true:
 		Timer.new()
-	if wave_timer <= 6:
-		pass
+	if Input.is_action_just_pressed("player_action_middel"):
+		for i in spawns_queued:
+			spawing_position(1500)
+			spawb_enemy(GRRRIMANGRYindex[spawns_queued.get(spawns_queue_index_counter)])
+			var string_formated = "q in %s at i = %s"
+			var straign = string_formated % [spawns_queue_index_counter,int(spawns_queued.size())]
+			print(straign)
+			spawns_queue_index_counter += 1
+		spawns_queue_index_counter = 0
