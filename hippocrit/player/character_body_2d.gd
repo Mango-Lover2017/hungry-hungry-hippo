@@ -19,7 +19,19 @@ func _process(delta):
 		speedometer.text = str(velocity)
 
 
+
 func _physics_process(delta ):
 	_process(delta)
 	move_and_slide()
 	
+
+
+func _on_area_2d_area_entered(area: Area2D):
+	if area.is_in_group("enemy"):
+		get_tree().reload_current_scene()
+		print(get_tree())
+
+
+func _on_area_2d_area_exited(area: Area2D) -> void:
+	if area.is_in_group("floor"):
+		get_tree().reload_current_scene()

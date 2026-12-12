@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://btrg7a4aufhvt"]
+
+[ext_resource type="Script" uid="uid://bk2wj4u3rqe6a" path="res://player/character_body_2d.gd" id="1_kpj7r"]
+[ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="2_uhpt7"]
+[ext_resource type="Script" uid="uid://u5nhwc82kxwg" path="res://gun/pivot.gd" id="3_ggpxg"]
+[ext_resource type="PackedScene" uid="uid://bagpu0m03tljb" path="res://gun/hippogun/gun.tscn" id="4_qxyq1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
+
+[node name="hippo" type="CharacterBody2D" unique_id=1214852464]
+z_index = 1
+y_sort_enabled = true
+scale = Vector2(0.40857175, 0.41634807)
+script = ExtResource("1_kpj7r")
+accel = 2.0
+decel = 4.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1853000980]
+texture = ExtResource("2_uhpt7")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=444955131]
+scale = Vector2(0.9999999, 0.99999994)
+
+[node name="hurtbox" type="CollisionShape2D" parent="Area2D" unique_id=1713177105]
+scale = Vector2(7.0000014, 7.0000014)
+shape = SubResource("CircleShape2D_0e48y")
+
+[node name="pivot" type="Marker2D" parent="." unique_id=1075155400]
+position = Vector2(0, 4.5811394e-06)
+scale = Vector2(0.99046004, 0.99999994)
+script = ExtResource("3_ggpxg")
+
+[node name="gubn" parent="pivot" unique_id=1729380162 instance=ExtResource("4_qxyq1")]
+z_index = 20
+y_sort_enabled = true
+position = Vector2(59.307, 0)
+scale = Vector2(1, 1)
+cooldown = 20.0
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

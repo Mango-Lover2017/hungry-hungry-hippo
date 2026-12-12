@@ -1,21 +1,30 @@
 [gd_scene format=3 uid="uid://dgtay3ioo0tfx"]
 
 [ext_resource type="Script" uid="uid://bvk251xlkm5g0" path="res://gun/bullet/bullet.gd" id="1_w1m35"]
-[ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="2_h5ooi"]
+[ext_resource type="Texture2D" uid="uid://bwwbmrcytkrtn" path="res://textur/New Project (1).svg" id="2_w1m35"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kkbil"]
+radius = 34.844368
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1896728429]
+scale = Vector2(0.23476265, 0.86815774)
 script = ExtResource("1_w1m35")
-init_vel = 500.0
-decel = 5
-bloom = 20.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1049742755]
-scale = Vector2(5.9143453, 1.4169613)
-shape = SubResource("CircleShape2D_kkbil")
-disabled = true
+init_vel = 700.0
+init_vel_vari = 50.0
+decel = 2
+kill_speed = 6.0
+kill_speed_range = 12.0
+bloom = 10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2028551933]
-scale = Vector2(0.49690968, 0.16522117)
-texture = ExtResource("2_h5ooi")
+scale = Vector2(0.94964355, 0.27276936)
+texture = ExtResource("2_w1m35")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=54406173 groups=["bullets"]]
+scale = Vector2(1.1138016, 0.9713575)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1049742755]
+scale = Vector2(1.3331237, 0.42873663)
+shape = SubResource("CircleShape2D_kkbil")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

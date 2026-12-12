@@ -25,6 +25,11 @@ Blobalfuncs="*uid://bd56ujoistmsf"
 window/size/viewport_width=1980
 window/size/viewport_height=1080
 
+[global_group]
+
+playerr=""
+enemy=""
+
 [input]
 
 player_movement_up={
